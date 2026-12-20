@@ -1,9 +1,6 @@
-arr = [1, 2, 4, 6, 8, 9, 14, 15]
-n = len(arr)
-x = 13
 
 def two_pointer(arr, n, x):
-    left =0 
+    left = 0
     right = n-1
 
     while left < right:
@@ -13,7 +10,32 @@ def two_pointer(arr, n, x):
         elif current_sum > x:
             right -= 1
         else: left += 1
-    return False
+    return [-1, -1]
 
-ans = two_pointer(arr, n, x)
+
+arr = [-1, 0, 1, 2, -1, -4]
+n = len(arr)
+x = 0
+
+
+def three_sum(arr, n, x):
+    arr.sort()
+    ans = []
+    for i in range(n-2):
+        if i > 0 and arr[i] == arr[i-1]:
+            continue
+        left = i + 1
+        right = n - 1
+        while left < right:
+            current_sum = arr[i] + arr[left] + arr[right]
+            if current_sum == x:
+                ans.append([arr[i], arr[left], arr[right]])
+                left += 1
+                right -= 1
+            elif current_sum > x:
+                right -= 1
+            else:
+                left += 1
+    return ans if ans else [-1,-1,-1]
+ans = three_sum(arr, n, x)
 print(ans)
