@@ -10,12 +10,7 @@ def two_pointer(arr, n, x):
         elif current_sum > x:
             right -= 1
         else: left += 1
-    return [-1, -1]
-
-
-arr = [-1, 0, 1, 2, -1, -4]
-n = len(arr)
-x = 0
+    return [-1, -1] 
 
 
 def three_sum(arr, n, x):
@@ -37,5 +32,22 @@ def three_sum(arr, n, x):
             else:
                 left += 1
     return ans if ans else [-1,-1,-1]
-ans = three_sum(arr, n, x)
-print(ans)
+# ans = three_sum(arr, n, x)
+# print(ans)
+
+
+# moves all zeroes to the end of the array while maintaining the relative order of the non-zero elements.
+
+def move_zero(arr):
+    n = len(arr)
+    left = 0
+
+    for right in range(n):
+        if arr[right] != 0:
+            arr[left], arr[right] = arr[right], arr[left]
+            left += 1
+    return arr
+
+arr = [0, 1, 0, 3, 12]
+result = move_zero(arr)
+print(result)
