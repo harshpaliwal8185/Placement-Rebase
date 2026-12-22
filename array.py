@@ -36,7 +36,8 @@ def three_sum(arr, n, x):
 # print(ans)
 
 
-# moves all zeroes to the end of the array while maintaining the relative order of the non-zero elements.
+# moves all zeroes to the end of the array 
+# while maintaining the relative order of the non-zero elements.
 
 def move_zero(arr):
     n = len(arr)
