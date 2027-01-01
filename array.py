@@ -50,5 +50,4 @@ def move_zero(arr):
 
 arr = [0, 1, 0, 3, 12]
 result = move_zero(arr)
-
 print(result)
